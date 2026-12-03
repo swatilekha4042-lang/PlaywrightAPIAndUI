@@ -1,4 +1,5 @@
-import { expect, test } from '../../Fixtures/apiFixtures'
+import { expect, test } from '../../Fixtures/apiFixtures';
+import * as allure from 'allure-js-commons';
 
 let objectId;
 test.beforeAll(async ({ apiContext }) => {
@@ -18,12 +19,12 @@ test.beforeAll(async ({ apiContext }) => {
   });
 
   expect(response.status()).toBe(200)
+  console.log('POST response received:', response.status());
   const responseBody = await response.json();
   console.log('Created object:', JSON.stringify(responseBody, null, 2));
   objectId = responseBody.id;
   expect(objectId).toBeTruthy();
-
-});
+   });
 
 test('Update any object using PUT', async ({ apiContext }) => {
 
