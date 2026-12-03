@@ -36,6 +36,7 @@ jobs:
       env:
         JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
         JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+        API_KEY: ${{ secrets.API_KEY }}
       run: npx playwright test
 
     - name: Upload Playwright failure evidence
